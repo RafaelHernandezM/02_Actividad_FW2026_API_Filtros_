@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body class="bg-dark text-white p-4">
+
+    <div id="detalle" class="container text-center">
+        <h2><strong>{{ personaje.name }}</strong></h2>
+        <img :src="personaje.image" class="img-fluid my-3" style="max-height:200px;">
+        <h4><strong>Género: </strong> {{ personaje.gender }}</h4>
+        <p><strong>Descripción:</strong> {{ personaje.description }}</p>
+    </div>
+
+    <script src="js/vue3.js"></script>
+    <script src="js/axios.min.js"></script>
+    <script src="js/funciones.js"></script>
+</body>
+</html>

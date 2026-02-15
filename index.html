@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>VUE</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <!--<script src="https://cdn.jsdelivr.net/npm/axios@1.13.2/dist/axios.min.js"></script> Este es en linea -->
+
+</head>
+
+<body>
+    <header class="bg-success text-center text-white">
+        <span class="h2">VUE</span>
+    </header>
+
+    <section class="container-fluid text-center" id="contenedor">
+        <div class="row">
+            <h2 class="col-12">VUE - API PERSONAJES</h2>
+
+            <div class="card col-2 p-3 mt-3" v-for="personaje in personajesFiltrados" :key="personaje.id"
+                class="col-md-6 offset-md-3">
+                <img class="card-img-top" :src="personaje.image" :title="personaje.name">
+                <div class="card-body">
+                    <h5>Nombre: {{personaje.name}}</h5>
+                    <p>Ki: {{personaje.ki}}</p>
+                    <h5>Raza: {{personaje.race}}</h5>
+                    <a :href="'desc.html?id=' + personaje.id" class="btn btn-primary">Ver mas...</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 p-3">
+            <button class="btn btn-warning m-1" @click="filtrarPorCategoria('Saiyan')">Saiyan</button>
+            <button class="btn btn-success m-1" @click="filtrarPorCategoria('Namekian')">Namekian</button>
+            <button class="btn btn-primary m-1" @click="filtrarPorCategoria('Human')">Human</button>
+            <button class="btn btn-danger m-1" @click="filtrarPorCategoria('Frieza Race')">Frieza Race</button>
+            <button class="btn btn-secondary m-1" @click="filtrarPorCategoria('Android')">Android</button>
+        </div>
+
+        <div class="bg-dark text-center text-white">
+            <span class="h2">Frameworks</span>
+        </div>
+
+    </section>
+
+    <script src="js/vue3.js"></script>
+    <script src="js/axios.min.js"></script> <!-- Este es el local -->
+    <!--https://github.com/axios/axios-->
+    <script src="js/funciones.js"></script>
+</body>
+
+</html>
